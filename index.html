@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PINK NOISE — a club in an empty warehouse on the spree, berlin
+  punk, rock, metal and techno · thu–sat · 23:00 → 04:00
+
+  by day it looks abandoned: grey walls, broken windows, nobody.
+  at 23:00 the windows go shocking pink and you can see it
+  from the bridge. at 04:00 it goes dark again.
+
+  the home is the moodboard, one flyer per screen:
+  00 · loader ............ the warehouse at night: the windows go pink one by one as the
+                           page loads, the sign strikes, you fly in through a window
+  01 · nobody's home ..... ON REPEAT: grainy pink flyer, black bars, crowd photo.
+                           flip the switch and it goes back to day (grey)
+  02 · the noise ......... ALL-STAR type specimen: cut letters + stars. click a row, hear it
+  03 · tonight ........... NEON BLANCO: photo frame on a pink copy of itself, green bars,
+                           the real next night and its sound
+  04 · what's up ......... silas "what's up with punkin?": starburst photo of the hall,
+                           a band of PINK NOISE, "lights on?" switches the photo
+  05 · property of ....... VISCOSITY: a photo cut in a grid, green blocks, blackletter
+  06 · sounds by ......... INKHEART: white paper, a drawing in the middle, the residents,
+                           a giant date
+  07 · open tonight ...... silas "available now": countdown, starbursts, the qr code
+  08 · house rules ....... the VANS poster: pink scratches, the rules as a song, crossed out
+  09 · after dark ........ NO SLEEP CLUB, blurry. at 04:00 it goes grey again
+       footer ............ the REALITY CLUB logo: half blurred, half ink
+
+  concept, design & code by ghostly.grl ♥
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINK NOISE — berlin, 23:00—04:00</title>
+<meta name="description" content="pink noise is a club in an empty warehouse on the spree in berlin. punk, rock, metal and techno, thursday to saturday, 23:00 to 04:00. by day it looks abandoned.">
+<meta name="theme-color" content="#ff2e95">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Londrina+Solid:wght@400;900&family=UnifrakturMaguntia&family=Old+Standard+TT:wght@400;700&family=Space+Mono:wght@400;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body class="home is-loading">
+
+  <div class="cur" aria-hidden="true"><i class="cur-d spark"></i><span class="cur-t">go</span></div>
+
+  <!-- ═══════════ 00 · LOADER · 22:57, nobody's home ═══════════ -->
+  <div class="ld" aria-hidden="true">
+    <div class="ld-in">
+      <p class="ld-k">berlin · a warehouse on the spree · nobody's home</p>
+      <p class="ld-sign"><span class="js-ldsign">PINK</span> <span class="js-ldsign">NOISE</span></p>
+      <div class="ld-win js-ldwin"></div>
+      <p class="ld-say"><b class="js-ldn">00</b> / <span class="js-ldt">40</span> windows on</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="top">
+    <a href="index.html" class="logo" data-cursor="home"><i class="spark"></i>PINK NOISE</a>
+    <nav class="nav" aria-label="main">
+      <a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a>
+    </nav>
+    <p class="top-st js-status"><b></b><span>ber --:--</span></p>
+    <button class="burger" type="button" aria-expanded="false">menu</button>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 · NOBODY'S HOME (on repeat) ═══════════ -->
+    <section class="s1" id="flyer" aria-label="pink noise">
+      <i class="s1-paper s1-paper--night"></i>
+      <div class="s1-in">
+        <h1 class="s1-t bar"><span class="fit">PINK NOISE</span></h1>
+        <div class="s1-row">
+          <span class="s1-pres bar">PRESENTS:</span>
+          <span class="s1-one">1 EMPTY HALL · 3 NIGHTS OF NOISE</span>
+        </div>
+        <div class="s1-ph slot duo" data-img="HOME/crowd.jpg" data-note="the crowd under the pink light, from above">
+          <div class="slot s1-day" data-img="HOME/crowd-day.jpg" aria-hidden="true"></div>
+          <button class="s1-sw mgn" type="button" data-cursor="flip" aria-pressed="true"><span>lights</span><span class="s1-sw-t"><i></i></span><span class="js-sw">on</span></button>
+        </div>
+        <h2 class="s1-sub bar"><span class="fit">NOBODY'S HOME PARTY</span></h2>
+        <p class="s1-gen"><span class="fit">PUNK-ROCK-METAL-HARDCORE-EBM-TECHNO-HARD&nbsp;DANCE</span></p>
+        <div class="s1-foot">
+          <span class="s1-box bar js-next">THU 04.12</span>
+          <span class="s1-mark"><i class="spark"></i><b>WAREHOUSE<br>AM SPREE.</b></span>
+          <span class="s1-box bar">23:00 - 04:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 · THE NOISE (all-star type specimen) ═══════════ -->
+    <section class="s2" id="noise" aria-label="the noise">
+      <div class="s2-head">
+        <p>ABSTRACT HAND MADE NOISE</p><p>DISPLAY NIGHT: "PINK NOISE"</p><p>BOOKED BY: NOBODY [2026]</p>
+      </div>
+      <p class="s2-fine">NOISE MADE BY HAND IN AN EMPTY WAREHOUSE ON THE SPREE - FOR THE PURPOSE OF BEING LOUD. THREE NIGHTS A WEEK, FROM 23:00 TO 04:00, THEN NOTHING. DON'T WORRY ABOUT THIS TEXT - IT'S JUST HERE SO THE POSTER LOOKS FULL, IT DOESN'T REALLY MEAN ANYTHING, YOU'RE NOT EVEN SUPPOSED TO BE READING THIS RIGHT NOW - CLICK THE LETTERS INSTEAD - THEY MAKE NOISE - GUITARS ON THURSDAY, HEAVY ON FRIDAY, TECHNO ON SATURDAY - NO LIST - 10€ AT THE DOOR - EARPLUGS FREE - NOBODY'S HOME BY DAY - COPYRIGHT PINK NOISE 2026</p>
+      <button class="s2-t js-play" type="button" data-sound="noise" data-cursor="make noise">
+        <i class="s2-st spark"></i><i class="s2-st spark"></i><i class="s2-st spark"></i><i class="s2-st spark"></i><i class="s2-st spark"></i>
+        <span class="cut">PINK NOISE</span>
+      </button>
+      <div class="s2-rows">
+        <button class="s2-r js-play" type="button" data-sound="guitars" data-cursor="thursday"><span class="fit cut">PUNK ROCK GUITARS</span></button>
+        <button class="s2-r js-play" type="button" data-sound="heavy" data-cursor="friday"><span class="fit cut">METAL DOOM HEAVY</span></button>
+        <button class="s2-r js-play" type="button" data-sound="techno" data-cursor="saturday"><span class="fit cut">TECHNO EBM HARD DANCE</span></button>
+        <p class="s2-r s2-r--n"><span class="fit cut">THU FRI SAT 23 00 04 00</span></p>
+      </div>
+      <p class="s2-stars" aria-hidden="true"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></p>
+      <p class="s2-hint">click a line, it's loud.</p>
+    </section>
+
+    <!-- ═══════════ 03 · TONIGHT (neon blanco) ═══════════ -->
+    <section class="s3" id="tonight" aria-label="the next night">
+      <div class="s3-bg slot duo" data-img="HOME/dj.jpg" aria-hidden="true"></div>
+      <div class="s3-fr">
+        <div class="s3-ph slot gduo" data-img="HOME/dj-green.jpg" data-note="whoever plays: at the decks or on the floor, close, flash"></div>
+        <h2 class="s3-t"><span class="fit js-flick">TONIGHT</span></h2>
+        <p class="s3-g s3-g--1"><span class="js-where">PINK NOISE · HALL 1</span></p>
+        <p class="s3-g s3-g--2"><span class="js-sound">GUITARS</span><span>(ALL NIGHT)</span></p>
+        <p class="s3-d"><span class="fit js-date">04 DECEMBER</span></p>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 · WHAT'S UP WITH THE HALL? (silas: punkin) ═══════════ -->
+    <section class="s4 p-ink" id="hall" aria-label="the hall">
+      <div class="s4-corner burst" aria-hidden="true"></div>
+      <p class="s4-k cut"><span>WHAT'S UP</span><span>WITH</span></p>
+      <h2 class="s4-t cut"><span class="s4-t-a">THE</span><span class="s4-t-b">HALL?</span></h2>
+      <div class="s4-ph burst">
+        <div class="slot duo s4-day" data-img="HOME/day.jpg" data-note="the warehouse by day: grey, broken windows"></div>
+        <div class="slot duo s4-night" data-img="HOME/night.jpg" data-note="the same warehouse at night, windows pink"></div>
+      </div>
+      <div class="s4-txt">
+        <p>For over twenty years the warehouse on the Spree has been empty. If you've walked along the river, you definitely know these windows.</p>
+        <p>Then, three nights a week, at 23:00, the windows go shocking pink. You can see it from the bridge. Guitars, then heavy, then techno, until 04:00. Then it's nobody's home again.</p>
+      </div>
+      <div class="s4-band" aria-hidden="true"><p class="js-band"></p><p class="js-band"></p></div>
+      <button class="s4-ask mgn" type="button" data-cursor="flip" aria-pressed="false"><i class="burst"></i><span class="cut js-ask">LIGHTS<br>ON?</span></button>
+    </section>
+
+    <!-- ═══════════ 05 · PROPERTY OF (viscosity) ═══════════ -->
+    <section class="s5" id="property" aria-label="property of pink noise">
+      <div class="s5-grid">
+        <div class="slot s5-ph" data-img="HOME/detail.jpg" data-note="close: studs, a leather jacket, a stamp on a wrist"></div>
+        <div class="s5-cells js-cells" aria-hidden="true"></div>
+      </div>
+      <div class="s5-name">
+        <span class="s5-lab">HALL</span>
+        <h2 class="s5-t"><span class="fit">Pink Noise</span></h2>
+        <div class="s5-ft"><span>PROPERTY OF</span><span class="s5-mid"><small>PINK NOISE ©</small>WAREHOUSE ON THE SPREE</span><span class="js-cellsn">STAMPED 00/24</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 06 · SOUNDS BY (inkheart) ═══════════ -->
+    <section class="s6" id="residents" aria-label="sounds by">
+      <div class="s6-top">
+        <p class="s6-logo">pink noise</p>
+        <p class="s6-sub">every night party</p>
+        <p class="s6-by">a warehouse by <b>nobody</b><span>11pm–4am</span></p>
+      </div>
+      <div class="slot draw-show s6-draw" data-bg="scallop" style="--bg-in:-8% 12%;--bg-t:40s" data-img="DRAW/decks.png" data-note="drawing: a character at the decks, black ink on white"></div>
+      <p class="s6-k">sounds by</p>
+      <p class="s6-who"><span>pfand</span><i class="spark"></i><span>nullnull</span><i class="spark"></i><span class="s6-mega"><small>mega</small>void</span></p>
+      <p class="s6-date"><b class="js-day">dec 04</b><span class="s6-th"><small class="js-th">TH</small><small class="js-wd">THU</small></span></p>
+      <p class="s6-addr">WAREHOUSE AM SPREE, HALL 1, MÜHLENSTRASSE (NO SIGN, PINK WINDOWS),<br>FRIEDRICHSHAIN, BERLIN</p>
+      <p class="s6-ic" aria-hidden="true"><i>P</i><i class="spark"></i><i>N</i></p>
+    </section>
+
+    <!-- ═══════════ 07 · OPEN TONIGHT (silas: available now) ═══════════ -->
+    <section class="s7 p-ink" id="door" aria-label="the door">
+      <p class="s7-goth"><span>Brand New Loud Night</span></p>
+      <h2 class="s7-h cut"><span class="fit js-open1">OPEN</span><span class="fit js-open2">TONIGHT</span></h2>
+      <div class="s7-b s7-b--l burst" aria-hidden="true"><span>10€</span></div>
+      <div class="s7-b s7-b--r burst" aria-hidden="true"><span>23:00</span></div>
+      <div class="slot draw-show s7-draw" data-bg="burst" style="--bg-in:-4% 8%" data-img="DRAW/door.png" data-note="drawing: the bouncer, sunglasses, thumbs up"></div>
+      <div class="s7-r">
+        <p class="s7-say">Pay at the door, there's no list</p>
+        <p class="s7-zig"><span class="js-count">--:--:--</span></p>
+        <p class="s7-ck js-countk">until the lights go on</p>
+        <p class="s7-or">Or scan the QR code!</p>
+        <a class="s7-qr" href="find.html" data-cursor="find us" aria-label="find us"><i class="js-qr"></i></a>
+      </div>
+    </section>
+
+    <!-- ═══════════ 08 · HOUSE RULES (the vans poster) ═══════════ -->
+    <section class="s8" id="rules" aria-label="house rules">
+      <p class="s8-top">PHONE IN YOUR POCKET, HERE'S HOW WE DO<br>DANCE, BABY, DANCE, DON'T EVER LOOK BACK</p>
+      <div class="s8-wrap">
+        <div class="s8-song">
+          <p>NO PHOTOS ON THE FLOOR, THE FLOOR IS</p>
+          <p>FOR DANCING. <s>NO DRESS CODE.</s> BLACK IS</p>
+          <p>FINE, PINK IS FINER. DON'T TOUCH ANYONE</p>
+          <p>WHO DIDN'T SAY YES. DON'T SAY WE'RE</p>
+          <p>NOT MEANT TO BE LOUD, WE ARE. <s>NO</s></p>
+          <p><s>EARPLUGS.</s> EARPLUGS ARE FREE AT THE BAR,</p>
+          <p>WATER IS FREE AT THE BAR, JUST ASK. IF</p>
+          <p>SOMEONE BOTHERS YOU, TELL ANYONE IN</p>
+          <p>A PINK SHIRT. <s>GUEST LIST.</s> THERE IS NO</p>
+          <p>LIST, NOT EVEN FOR THE BAND. 18+.</p>
+          <p>WE'RE DANCING THROUGH THE NIGHT</p>
+          <p>WE'RE DANCING THROUGH THE NIGHT</p>
+          <p>TILL 04:00, THE LIGHT GOES OFF AND</p>
+          <p>IT'S NOBODY'S HOME AGAIN. GO HOME.</p>
+        </div>
+        <div class="slot draw-show s8-draw" data-bg="blob" style="--bg-in:10%" data-img="DRAW/boots.png" data-note="drawing: a pair of boots, pink line on black"></div>
+      </div>
+      <div class="slot draw-show s8-d1" data-bg="dot" style="--bg-in:12%" data-img="DRAW/earplugs.png" data-note="doodle"></div>
+      <div class="slot draw-show s8-d2" data-bg="spark" style="--bg-in:-10%;--bg-t:12s" data-img="DRAW/lighter.png" data-note="doodle"></div>
+      <a class="s8-more btn btn--pink mgn" href="rules.html" data-cursor="read">all the rules</a>
+    </section>
+
+    <!-- ═══════════ 09 · AFTER DARK (no sleep club) → 04:00 ═══════════ -->
+    <section class="s9" id="afterdark" aria-label="after dark">
+      <i class="s9-paper"></i>
+      <div class="s9-fly">
+        <p class="s9-row"><span>NO SLEEP</span><span>ALL NIGHT</span></p>
+        <h2 class="s9-t"><span class="fit">AFTER DARK</span></h2>
+        <p class="s9-row s9-row--s"><span>LINEUP - PFAND, NULLNULL</span><span>GENRE: EVERYTHING LOUD</span></p>
+        <div class="s9-mid">
+          <div class="slot duo s9-ph" data-img="HOME/faces.jpg" data-note="three faces in the crowd, flash, close"></div>
+          <i class="s9-sp spark"></i><i class="s9-sp spark"></i><i class="s9-sp spark"></i>
+        </div>
+        <p class="s9-row s9-row--s"><span>VALID ID REQUIRED</span><span>18+ ONLY</span></p>
+        <h2 class="s9-t"><span class="fit">PINK NOISE CLUB</span></h2>
+        <p class="s9-row"><span>23:00 - 04:00</span><span class="js-date2">DECEMBER 4TH</span></p>
+      </div>
+      <p class="s9-off">04:00 · the lights go off · nobody's home</p>
+    </section>
+
+    <!-- ═══════════ FOOTER (reality club) ═══════════ -->
+    <footer class="ft">
+      <div class="slot draw-show ft-draw" data-bg="blob" data-img="DRAW/bye.png" data-note="drawing: a character going home at 04:00, sleepy, waving"></div>
+      <p class="ft-logo" aria-label="pink noise"><span class="ft-a">Pink</span><span class="ft-b cut">NOISE</span></p>
+      <nav class="ft-nav" aria-label="footer"><a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a></nav>
+      <p class="ft-meta">a warehouse on the spree · friedrichshain, berlin · thu–sat 23:00—04:00 · 10€ at the door · by day: nobody's home</p>
+      <p class="ft-sign">ghostly.grl ♥</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-k">pink noise</p><p class="toast-t"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
+<!--
+           _               _    _                   _
+      __ _| |__   ___  ___| |_ | |_   _    __ _ _ _| |
+     / _` | '_ \ / _ \/ __| __|| | | | |  / _` | '_| |
+    | (_| | | | | (_) \__ \ |_ | | |_| |_| (_| | | | |
+     \__, |_| |_|\___/|___/\__||_|\__, (_)\__, |_| |_|
+     |___/                        |___/   |___/      ♥
+
+     ._______________________________.
+     | [#] [ ] [#] [ ] [ ] [#] [ ] [#]|   by day: nobody's home.
+     | [ ] [#] [ ] [ ] [#] [ ] [#] [ ]|   by night: pink.
+     |___________|  ))) |____________|
+   ~~~~~~~~~~~~~~ the spree ~~~~~~~~~~~~~~
+-->

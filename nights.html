@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PINK NOISE — nights
+  what's on. one poster per screen, like the home:
+
+  01 · the next night ..... the SPACEMONKES playthrough poster: pink bar, photo frames,
+                            the day smeared like a bad tape, the lineup in a box.
+                            all real: the next thursday/friday/saturday in berlin
+  02 · next 12 nights ..... the same poster, cut in strips. filter by sound,
+                            click the sound to hear it, + cal puts it in your calendar
+  03 · loud based ......... silas "faith based": what the three sounds are
+  04 · who is this guy? ... silas "meet von": the residents, one at a time
+
+  concept, design & code by ghostly.grl ♥
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nights — PINK NOISE</title>
+<meta name="description" content="what's on at pink noise, berlin: guitars on thursday, heavy on friday, techno on saturday. 23:00 to 04:00, 10€ at the door.">
+<meta name="theme-color" content="#ff2e95">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Londrina+Solid:wght@400;900&family=UnifrakturMaguntia&family=Old+Standard+TT:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nights.css">
+</head>
+<body class="nights">
+
+  <div class="cur" aria-hidden="true"><i class="cur-d spark"></i><span class="cur-t">go</span></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="top">
+    <a href="index.html" class="logo" data-cursor="home"><i class="spark"></i>PINK NOISE</a>
+    <nav class="nav" aria-label="main">
+      <a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a>
+    </nav>
+    <p class="top-st js-status"><b></b><span>ber --:--</span></p>
+    <button class="burger" type="button" aria-expanded="false">menu</button>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 · THE NEXT NIGHT (spacemonkes playthrough poster) ═══════════ -->
+    <section class="n1 p-stars" aria-label="the next night">
+      <h1 class="n1-bar"><span class="fit">PINK NOISE</span></h1>
+      <p class="n1-sub"><b class="js-sound">GUITARS</b> NIGHT <i>featuring</i></p>
+
+      <div class="n1-grid">
+        <div class="n1-a slot duo frame" data-img="NIGHTS/stage.jpg" data-note="the band on the floor, no stage, from low"></div>
+        <div class="n1-r">
+          <p class="n1-head" aria-label="headliner"><span class="js-head">SPREE RATS</span><span class="js-head" aria-hidden="true">SPREE RATS</span></p>
+          <div class="n1-b slot duo frame" data-img="NIGHTS/band.jpg" data-note="the guitarist, mid jump, flash"></div>
+          <div class="n1-row">
+            <p class="n1-names"><span class="js-res">PFAND</span> X <span class="js-guest">KEIN SIGNAL</span></p>
+            <p class="n1-names n1-names--r">SOUNDCHECK 22:30</p>
+          </div>
+          <div class="n1-small">
+            <p>Doors at eleven, nobody before.<br>Bring earplugs or take ours,<br>they're free at the bar.<br>No list, not even for the band.<br>Leave the phone in the pocket.<br>Dance till the light goes off.</p>
+            <i class="spark n1-spk"></i>
+            <p>At four the pink goes out<br>and the warehouse is grey again.<br>Walk along the river,<br>the bridge is the way home.<br>See you next week,<br>same windows, same noise.</p>
+            <div class="n1-c slot duo frame" data-img="NIGHTS/amp.jpg" data-note="an amp, close"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="n1-dayrow" aria-hidden="false">
+        <h2 class="n1-day js-wd">THURSDAY</h2>
+        <p class="n1-wave js-wave" aria-hidden="true"></p>
+      </div>
+
+      <div class="n1-line">
+        <p class="n1-l1 js-l1">SPREE RATS</p>
+        <p class="n1-l2"><span class="js-l2">PFAND</span><span class="js-l3">KEIN SIGNAL</span></p>
+      </div>
+
+      <div class="n1-low">
+        <div class="n1-d slot duo frame" data-img="NIGHTS/hands.jpg" data-note="hands on a guitar neck, or on a mixer"></div>
+        <button class="n1-badge mgn js-ics" type="button" data-cursor="save it" data-i="0"><span>+ CAL</span><small>put it in your calendar</small></button>
+        <div class="n1-badge n1-badge--b" aria-hidden="true"><span>10€</span><small>at the door · no list</small></div>
+        <div class="n1-code" aria-hidden="true"><p class="js-codeTxt">PN-0412 · DOOR 23:00 · OUT 04:00 · FRIEDRICHSHAIN · SPREE · NOBODY'S HOME BY DAY</p><i class="n1-bars"></i></div>
+      </div>
+
+      <div class="n1-foot">
+        <p><span>PINK NOISE AM SPREE</span><span>23:00PM</span></p>
+        <p><span class="js-date">04 DECEMBER 2026</span><span>10€ DOOR</span></p>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 · NEXT 12 NIGHTS (the poster, in strips) ═══════════ -->
+    <section class="n2 p-stars" id="all" aria-label="next 12 nights">
+      <div class="slot draw-show n2-draw" data-bg="dot" style="--bg-c:var(--ink);--bg-in:4%" data-img="DRAW/bunny.png" data-note="drawing: a pink bunny head, tongue out (like the -95 ref)"></div>
+      <div class="n2-head">
+        <h2 class="n2-bar"><span class="fit">NEXT 12 NIGHTS</span></h2>
+        <div class="n2-f" role="group" aria-label="filter by sound">
+          <button type="button" class="on" data-f="all">ALL</button><button type="button" data-f="guitars">GUITARS</button><button type="button" data-f="heavy">HEAVY</button><button type="button" data-f="techno">TECHNO</button>
+        </div>
+      </div>
+      <ol class="n2-list js-list"></ol>
+      <p class="n2-note">doors 23:00 · out 04:00 · 10€ · no list, no presale, nobody's on the guest list. lineups can change, the noise doesn't.</p>
+    </section>
+
+    <!-- ═══════════ 03 · LOUD BASED (silas: faith based) ═══════════ -->
+    <section class="n3 p-ink" aria-label="the three sounds">
+      <h2 class="n3-t cut"><span>LOUD</span><span>BASED</span></h2>
+      <div class="n3-txt">
+        <p>Pink Noise is a sound owned club. Not every night is the same noise, but we believe loud is a way of being together.</p>
+        <p>One sound per night, so you always know which door you're walking into. Click one, hear it.</p>
+        <ul class="n3-s">
+          <li><button type="button" class="js-play" data-sound="guitars" data-cursor="hear it"><b>Thursday · Guitars.</b> Punk, rock, hardcore. Bands on the floor, no stage, you're in it.</button></li>
+          <li><button type="button" class="js-play" data-sound="heavy" data-cursor="hear it"><b>Friday · Heavy.</b> Metal and doom, tuned so low the windows hum.</button></li>
+          <li><button type="button" class="js-play" data-sound="techno" data-cursor="hear it"><b>Saturday · Techno.</b> Techno, EBM, hard dance. Four on the floor till the light goes off.</button></li>
+        </ul>
+        <p>All are welcome!</p>
+      </div>
+      <div class="n3-star" aria-hidden="true"><i class="n3-star-a burst"></i><i class="n3-star-b spark"></i></div>
+      <div class="slot draw-show n3-draw" data-img="DRAW/tribal.png" data-note="drawing: pink tribal swirls, like faith based"></div>
+      <p class="n3-col" aria-hidden="true"><span class="js-col"></span></p>
+    </section>
+
+    <!-- ═══════════ 04 · WHO IS THIS GUY? (silas: meet von) ═══════════ -->
+    <section class="n4 p-ink" aria-label="the residents">
+      <div class="n4-burst burst" aria-hidden="true"></div>
+      <p class="n4-q cut js-q"><span>WHO IS</span><span>THIS</span><span class="js-who">GUY</span><span>?</span></p>
+      <div class="n4-draws">
+        <div class="slot draw-show n4-draw on" data-bg="burst" data-img="DRAW/pfand.png" data-note="drawing: pfand, punk, spiky hair, a bag of bottles"></div>
+        <div class="slot draw-show n4-draw" data-bg="blob" data-img="DRAW/megavoid.png" data-note="drawing: mega void, very tall, long hair, a bass"></div>
+        <div class="slot draw-show n4-draw" data-bg="scallop" data-img="DRAW/nullnull.png" data-note="drawing: nullnull, headphones, never looks up"></div>
+        <div class="slot draw-show n4-draw" data-bg="spark" data-img="DRAW/konrad.png" data-note="drawing: konrad at the door, arms crossed"></div>
+      </div>
+      <p class="n4-txt js-bio">Say hi to Pfand.</p>
+      <div class="n4-meet">
+        <p class="n4-m cut">MEET</p>
+        <p class="n4-name cut js-name">PFAND</p>
+      </div>
+      <button class="n4-next btn btn--pink mgn js-nextguy" type="button" data-cursor="next">next one <span class="js-n">1/4</span></button>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="ft">
+      <div class="slot draw-show ft-draw" data-bg="blob" data-img="DRAW/bye.png" data-note="drawing: a character going home at 04:00, sleepy, waving"></div>
+      <p class="ft-logo" aria-label="pink noise"><span class="ft-a">Pink</span><span class="ft-b cut">NOISE</span></p>
+      <nav class="ft-nav" aria-label="footer"><a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a></nav>
+      <p class="ft-meta">a warehouse on the spree · friedrichshain, berlin · thu–sat 23:00—04:00 · 10€ at the door · by day: nobody's home</p>
+      <p class="ft-sign">ghostly.grl ♥</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-k">pink noise</p><p class="toast-t"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nights.js"></script>
+</body>
+</html>
+<!--
+           _               _    _                   _
+      __ _| |__   ___  ___| |_ | |_   _    __ _ _ _| |
+     / _` | '_ \ / _ \/ __| __|| | | | |  / _` | '_| |
+    | (_| | | | | (_) \__ \ |_ | | |_| |_| (_| | | | |
+     \__, |_| |_|\___/|___/\__||_|\__, (_)\__, |_| |_|
+     |___/                        |___/   |___/      ♥
+
+      THU  GUITARS   ▓▓▓▓▓▓░░░░░░
+      FRI  HEAVY     ▓▓▓▓▓▓▓▓▓░░░
+      SAT  TECHNO    ▓▓▓▓▓▓▓▓▓▓▓▓   23:00 → 04:00
+-->

@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════════
+   PINK NOISE — base
+   an empty warehouse on the spree. by day nobody looks at it.
+   from 23:00 to 04:00 the windows go shocking pink.
+   concept, design & code by ghostly.grl ♥
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --pink: #ff2e95;
+  --pink-hi: #ff6db4;
+  --pink-lo: #b8005f;
+  --rose: #ec84ba;     /* viscosity */
+  --green: #3bff5c;    /* neon blanco */
+  --ink: #0d0c0d;
+  --ink-2: #1c1a1b;
+  --grey: #2c2b2c;     /* all-star specimen */
+  --cream: #f3ecdc;
+  --day: #807e7a;
+  --f-wide: 'Archivo', 'Arial Black', sans-serif;      /* AFTER DARK / SPACEMONKEES */
+  --f-cut: 'Londrina Solid', 'Arial Black', sans-serif; /* the hand-cut silas letters */
+  --f-goth: 'UnifrakturMaguntia', serif;                /* brand new cool stuff / viscosity */
+  --f-serif: 'Old Standard TT', Georgia, serif;         /* the small print on the flyers */
+  --f-mono: 'Space Mono', ui-monospace, monospace;
+  --f-round: 'Nunito', 'Arial Rounded MT Bold', sans-serif; /* inkheart */
+  --pad: clamp(16px, 2.6vw, 40px);
+  --top: 64px;
+  --e-out: cubic-bezier(.16, 1, .3, 1);
+  --e-back: cubic-bezier(.34, 1.56, .64, 1);
+  --tex-ink: url(../img/fx/ink.jpg);
+  --tex-pink: none;     /* no grain: flat colours (her call) */
+  --tex-day: none;
+  --tex-dark: none;
+  --tex-cream: none;
+  --tex-rose: none;
+  --tex-scratch: url(../img/fx/scratch.jpg);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+main { overflow-x: clip; }
+body { margin: 0; background: var(--ink); color: var(--cream); font: 400 16px/1.45 var(--f-serif); overflow-x: hidden; }
+body.is-loading { overflow: hidden; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, video { display: block; max-width: 100%; }
+::selection { background: var(--pink); color: var(--ink); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── printed paper (baked textures: no blend modes, no filters) ── */
+.p-ink { background: var(--ink) var(--tex-ink) center / cover; color: var(--cream); }
+.p-pink { background: var(--pink) var(--tex-pink) center / 600px; color: var(--ink); }
+.p-cream { background: var(--cream) var(--tex-cream) center / 600px; color: var(--ink); }
+/* black bar with the paper colour punched through (on repeat) */
+.bar { background: var(--ink); color: var(--pink); }
+
+/* ── fit: a line that fills its box ── */
+.fit { display: block; white-space: nowrap; line-height: .86; }
+
+/* ── cut letters: every letter a little off, like the silas posters ── */
+.cut { font-family: var(--f-cut); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+.cut .l { display: inline-block; will-change: transform; }
+
+/* ── starburst: the spiky shape behind every important word ── */
+.burst {
+  clip-path: polygon(50% 0, 57% 30%, 80% 8%, 68% 36%, 100% 30%, 72% 50%, 100% 70%, 68% 64%, 80% 92%, 57% 70%, 50% 100%, 43% 70%, 20% 92%, 32% 64%, 0 70%, 28% 50%, 0 30%, 32% 36%, 20% 8%, 43% 30%);
+}
+.spark { clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); background: currentColor; display: block; }
+
+/* ═══════════ image slots: a file in img/ appears; until then the slot is styled ═══════════ */
+.slot { position: relative; overflow: hidden; background: var(--ink-2); }
+.slot::after {
+  content: attr(data-label); position: absolute; left: 8px; bottom: 7px; right: 8px; z-index: 2;
+  font: 400 9px/1.35 var(--f-mono); letter-spacing: .02em; color: currentColor; opacity: .55; pointer-events: none;
+}
+.slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot.has-img::after { display: none; }
+/* pink duotone print: blacks stay black, lights go pink (static, only inside small frames) */
+.duo { background: var(--pink); }
+.duo > img { filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; }
+.duo:not(.has-img) { background: var(--pink-lo) radial-gradient(circle, var(--pink) 1.4px, transparent 1.9px) 0 0 / 6px 6px; }
+/* drawings (like the characters on the refs): invisible until a png is dropped in img/DRAW */
+.draw { position: absolute; background: none; overflow: visible; pointer-events: none; }
+.draw:not(.has-img) { visibility: hidden; }
+.draw > img { object-fit: contain; }
+/* drawings that are part of the poster: a dashed spot until the png is there */
+.draw-show { background: none; outline: 2px dashed currentColor; outline-offset: -2px; opacity: .5; }
+.draw-show.has-img { outline: 0; opacity: 1; overflow: visible; }
+.draw-show > img { object-fit: contain; }
+/* behind every drawing a pink shape, so they don't sit flat on the paper (it turns slowly) */
+.draw-show > img { z-index: 1; }
+.draw-show[data-bg].has-img::before { content: ''; position: absolute; z-index: 0; inset: var(--bg-in, 6%); background: var(--bg-c, var(--pink)); transform: rotate(var(--bg-r, -6deg)); animation: bg-turn var(--bg-t, 18s) linear infinite; pointer-events: none; }
+.draw-show[data-bg="burst"]::before { clip-path: polygon(50% 0, 57% 30%, 80% 8%, 68% 36%, 100% 30%, 72% 50%, 100% 70%, 68% 64%, 80% 92%, 57% 70%, 50% 100%, 43% 70%, 20% 92%, 32% 64%, 0 70%, 28% 50%, 0 30%, 32% 36%, 20% 8%, 43% 30%); }
+.draw-show[data-bg="spark"]::before { clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.draw-show[data-bg="dot"]::before { border-radius: 50%; animation: none; }
+.draw-show[data-bg="blob"]::before { border-radius: 58% 42% 63% 37% / 44% 58% 42% 56%; animation-name: bg-wobble; animation-duration: 9s; animation-timing-function: ease-in-out; animation-direction: alternate; }
+.draw-show[data-bg="scallop"]::before { clip-path: polygon(50% 0, 61% 11%, 75% 7%, 80% 21%, 93% 25%, 89% 39%, 100% 50%, 89% 61%, 93% 75%, 80% 79%, 75% 93%, 61% 89%, 50% 100%, 39% 89%, 25% 93%, 20% 79%, 7% 75%, 11% 61%, 0 50%, 11% 39%, 7% 25%, 20% 21%, 25% 7%, 39% 11%); }
+@keyframes bg-turn { to { transform: rotate(calc(var(--bg-r, -6deg) + 360deg)); } }
+@keyframes bg-wobble { to { transform: rotate(14deg) scale(1.06, .94); } }
+/* a photo in a pink frame (nights, hall) */
+.frame { border: 3px solid var(--pink); color: var(--pink-hi); }
+.frame.duo:not(.has-img) { background: #170710 radial-gradient(circle, rgba(255, 46, 149, .55) 1.2px, transparent 1.7px) 0 0 / 6px 6px; }
+/* green print (neon blanco) */
+.gduo { background: var(--green); }
+.gduo > img { filter: grayscale(1) contrast(1.4); mix-blend-mode: multiply; }
+.gduo:not(.has-img) { background: #0f4a1d radial-gradient(circle, #2fd04d 1.4px, transparent 1.9px) 0 0 / 6px 6px; color: var(--green); }
+/* our photos come already printed (tools/print.py: grain, duotone, blur), so no live filters on them */
+.duo.has-img, .gduo.has-img { background: var(--ink); }
+.duo.has-img > img, .gduo.has-img > img { filter: none; mix-blend-mode: normal; }
+
+/* ═══════════ cursor: a pink sparkle ═══════════ */
+.cur { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; display: none; }
+.has-cur .cur { display: block; }
+.has-cur, .has-cur a, .has-cur button { cursor: none; }
+.cur-d { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; color: var(--pink); transition: transform .35s var(--e-back); }
+.cur-t {
+  position: absolute; left: 16px; top: 12px; padding: 4px 7px 3px; background: var(--cream); color: var(--ink); white-space: nowrap;
+  font: 700 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; transform: rotate(-5deg) scale(.5); opacity: 0; transition: .3s var(--e-back);
+}
+.cur.big .cur-d { transform: rotate(45deg) scale(1.5); }
+.cur.big .cur-t { transform: rotate(-5deg) scale(1); opacity: 1; }
+.cur.down .cur-d { transform: scale(.6); }
+
+/* ═══════════ header ═══════════ */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--top); display: flex; align-items: center; gap: 12px; padding: 0 var(--pad); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.logo { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px 6px; background: var(--ink); color: var(--pink); font: 900 17px/1 var(--f-wide); font-variation-settings: 'wdth' 125; letter-spacing: -.01em; transform: rotate(-2deg); }
+.logo i { width: 13px; height: 13px; color: var(--pink); }
+.nav { display: flex; gap: 6px; margin-left: auto; }
+.nav a { padding: 7px 10px 6px; background: var(--ink); color: var(--cream); border: 1.5px solid var(--cream); font: 800 11.5px/1 var(--f-wide); font-variation-settings: 'wdth' 112; letter-spacing: .03em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+.nav a:hover, .nav a.on { background: var(--pink); color: var(--ink); border-color: var(--pink); }
+.top-st { display: flex; align-items: center; gap: 7px; padding: 7px 10px 6px; background: var(--ink); border: 1.5px solid rgba(242, 234, 216, .5); font: 700 10px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.top-st b { width: 8px; height: 8px; border-radius: 50%; background: var(--day); flex: none; }
+.top-st.on b { background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.burger { display: none; }
+
+/* ═══════════ buttons ═══════════ */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px 11px; font: 800 13px/1 var(--f-wide); font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: .03em; transition: background .2s, color .2s; }
+.btn--pink { background: var(--pink); color: var(--ink); }
+.btn--pink:hover { background: var(--cream); }
+.btn--line { border: 2px solid currentColor; }
+.btn--line:hover { background: var(--pink); color: var(--ink); border-color: var(--pink); }
+
+/* ═══════════ toast: a torn flyer corner ═══════════ */
+.toast { position: fixed; left: var(--pad); bottom: var(--pad); z-index: 150; max-width: 340px; padding: 12px 14px 13px; background: var(--cream); color: var(--ink); box-shadow: 5px 5px 0 var(--pink);
+  transform: translateY(30px) rotate(-6deg) scale(.8); opacity: 0; pointer-events: none; transition: transform .5s var(--e-back), opacity .25s; }
+.toast.on { transform: translateY(0) rotate(-2deg) scale(1); opacity: 1; }
+.toast-k { font: 700 9.5px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--pink-lo); margin-bottom: 6px; }
+.toast-t { font: 700 15px/1.25 var(--f-serif); }
+
+
+/* ═══════════ footer: the reality club logo, half blurred, half ink ═══════════ */
+.ft { position: relative; background: #fff; color: var(--ink); padding: 8vh var(--pad) 4vh; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4vh 3vw; }
+.ft-logo { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: center; }
+.ft-a { font: 900 clamp(60px, 11vw, 190px)/.9 var(--f-wide); font-variation-settings: 'wdth' 100; letter-spacing: -.04em; color: #5d5c5a; text-shadow: 0 0 .05em #5d5c5a, 0 0 .14em rgba(93, 92, 90, .7); }
+.ft-b { font-size: clamp(70px, 13vw, 220px); line-height: .8; color: var(--ink); transform: rotate(-7deg) translate(-.06em, -.24em); }
+.ft-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.ft-nav a { padding: 7px 10px 6px; border: 1.5px solid var(--ink); font: 800 12px/1 var(--f-wide); text-transform: uppercase; letter-spacing: .03em; transition: background .2s, border-color .2s; }
+.ft-nav a:hover { background: var(--pink); border-color: var(--pink); }
+.ft-meta { grid-column: 1; font: 400 11px/1.5 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
+.ft-sign { grid-column: 2; grid-row: 2 / 4; align-self: end; font: 700 22px/1 var(--f-serif); color: var(--pink-lo); }
+
+/* ═══════════ konami: power cut ═══════════ */
+body.cut-power main { filter: grayscale(1) brightness(.45); transition: filter .1s; }
+
+/* ═══════════ mobile ═══════════ */
+@media (max-width: 900px) {
+  :root { --top: 58px; }
+  .nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 0 var(--pad); background: var(--pink) var(--tex-pink) center / 600px;
+    opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .nav a { font-size: 9vw; padding: 8px 12px 6px; }
+  body.nav-open .nav { opacity: 1; pointer-events: auto; }
+  .burger { display: inline-flex; margin-left: auto; padding: 8px 11px 7px; background: var(--pink); color: var(--ink); font: 800 11px/1 var(--f-wide); text-transform: uppercase; letter-spacing: .06em; }
+  .logo { white-space: nowrap; font-size: 14px; padding: 6px 8px 5px; }
+  .top-st { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+  .top-st span { overflow: hidden; text-overflow: ellipsis; }
+  .ft { grid-template-columns: 1fr; }
+  .ft-sign { grid-column: 1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.nw { white-space: nowrap; }
+
+/* the footer drawing: someone going home at 04:00 (same slot on every page) */
+.ft-draw { position: absolute; left: var(--pad); top: 5vh; width: clamp(100px, 12vw, 200px); height: clamp(100px, 12vw, 200px); color: var(--ink); rotate: -8deg; }
+@media (max-width: 900px) { .ft-draw { width: 76px; height: 76px; top: 2vh; } }

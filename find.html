@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PINK NOISE — find us
+  there's no sign. look for the pink.
+
+  01 · find us ............ the NOVA logo: giant black letters on beige, cut by a line and a star.
+                            the bulb above the door, on or off, live from berlin
+  02 · follow the pink .... the walk from warschauer straße, 11 minutes, five stops.
+                            scroll and you walk: a pink line fills, the dot is you
+  03 · getting home ....... pick your night, it tells you how you get home at 04:00
+  04 · the door ........... a steel door covered in stickers. write yours, slap it on
+
+  concept, design & code by ghostly.grl ♥
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>find us — PINK NOISE</title>
+<meta name="description" content="how to find pink noise: a warehouse on the spree in friedrichshain, berlin, 11 minutes from warschauer straße. no sign, one pink bulb. thu–sat 23:00—04:00.">
+<meta name="theme-color" content="#ff2e95">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Londrina+Solid:wght@400;900&family=Old+Standard+TT:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/find.css">
+</head>
+<body class="find">
+
+  <div class="cur" aria-hidden="true"><i class="cur-d spark"></i><span class="cur-t">go</span></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="top">
+    <a href="index.html" class="logo" data-cursor="home"><i class="spark"></i>PINK NOISE</a>
+    <nav class="nav" aria-label="main">
+      <a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a>
+    </nav>
+    <p class="top-st js-status"><b></b><span>ber --:--</span></p>
+    <button class="burger" type="button" aria-expanded="false">menu</button>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 · FIND US (nova) ═══════════ -->
+    <section class="f1" aria-label="find us">
+      <div class="f1-logo">
+        <h1 class="f1-t"><span class="f1-w">FIND</span><span class="f1-w">US</span></h1>
+        <i class="f1-line" aria-hidden="true"></i>
+        <i class="f1-star" aria-hidden="true"></i>
+      </div>
+      <p class="f1-s">no sign on the door. <b>look for the pink.</b></p>
+      <div class="f1-info">
+        <p><span>where</span>a warehouse on the spree<br>friedrichshain, berlin</p>
+        <p><span>from</span>warschauer straße<br>u1 · s3 · s5 · s7 · s75 · 11 min on foot</p>
+        <p class="f1-bulb js-bulb"><span>the bulb</span><b class="js-bulbt">off</b><em class="js-bulbn">next door in --:--:--</em></p>
+      </div>
+      <div class="slot draw-show f1-draw" data-bg="spark" style="--bg-in:-14%;--bg-t:14s" data-img="DRAW/kitty.png" data-note="drawing: a pink cat head, spiral eyes (like electric kitty)"></div>
+    </section>
+
+    <!-- ═══════════ 02 · FOLLOW THE PINK ═══════════ -->
+    <section class="f2 p-ink" aria-label="follow the pink">
+      <h2 class="f2-t cut">FOLLOW THE PINK</h2>
+      <p class="f2-s">from the station to the door, eleven minutes. scroll, you're walking.</p>
+      <div class="f2-route js-route">
+        <i class="f2-rail" aria-hidden="true"><i class="f2-fill js-fill"></i><i class="f2-you js-you"><b>you</b></i></i>
+        <ol class="f2-list">
+        <li class="f2-stop">
+          <b class="f2-min">0'</b>
+          <div class="f2-txt"><h3>warschauer straße</h3><p>U1 or the S-Bahn. Get out on the bridge, walk towards the river. Don't follow the crowd to the big clubs, they go the other way.</p></div>
+          <div class="slot duo frame f2-ph" data-img="FIND/station.jpg" data-note="the station at night, tracks, a bit of pink"></div>
+        </li>
+        <li class="f2-stop">
+          <b class="f2-min">4'</b>
+          <div class="f2-txt"><h3>the bridge</h3><p>Stop in the middle and look left, down the river. One building with pink windows. That's it. If they're dark, we're closed.</p></div>
+          <div class="slot duo frame f2-ph" data-img="FIND/bridge.jpg" data-note="the river at night, pink windows far away"></div>
+        </li>
+        <li class="f2-stop">
+          <b class="f2-min">7'</b>
+          <div class="f2-txt"><h3>the underpass</h3><p>Under the rails, the graffiti tunnel. Somebody sprayed little pink arrows on the wall. Follow them.</p></div>
+          <div class="slot duo frame f2-ph" data-img="FIND/underpass.jpg" data-note="a concrete underpass, graffiti, a red/pink light"></div>
+        </li>
+        <li class="f2-stop">
+          <b class="f2-min">9'</b>
+          <div class="f2-txt"><h3>the back street</h3><p>Cobblestones, no street lights, a fence. You'll hear it before you see it. The bass comes through the ground.</p></div>
+          <div class="slot duo frame f2-ph" data-img="FIND/street.jpg" data-note="a dark back street, an old building, one pink window"></div>
+        </li>
+        <li class="f2-stop">
+          <b class="f2-min">11'</b>
+          <div class="f2-txt"><h3>the door</h3><p>Steel, no name, one pink bulb above it. Konrad. Ten euros. You found us.</p></div>
+          <div class="slot duo frame f2-ph" data-img="FIND/door.jpg" data-note="the door, pink light inside, stickers"></div>
+        </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ 03 · GETTING HOME ═══════════ -->
+    <section class="f3 p-pink" aria-label="getting home">
+      <div class="f3-l">
+        <h2 class="f3-t">getting<br>home</h2>
+        <p class="f3-s">lights on at 04:00. which night are you out?</p>
+        <div class="f3-tabs" role="group" aria-label="pick your night">
+          <button type="button" class="on" data-n="4">THU</button><button type="button" data-n="5">FRI</button><button type="button" data-n="6">SAT</button>
+        </div>
+      </div>
+      <div class="f3-r">
+        <p class="f3-clock">04:00</p>
+        <ul class="f3-list js-home"></ul>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 · THE DOOR (stickers) ═══════════ -->
+    <section class="f4 p-ink" aria-label="the door">
+      <div class="f4-l">
+        <h2 class="f4-t cut">LEAVE A STICKER</h2>
+        <p class="f4-s">everybody who came in left something on the door. write yours (24 letters), slap it on. it stays on this computer.</p>
+        <form class="f4-form js-form" autocomplete="off">
+          <label class="vh" for="stk">your sticker</label>
+          <input id="stk" class="f4-in js-in" maxlength="24" placeholder="was here ♥" required>
+          <button type="submit" class="btn btn--pink mgn">slap it</button>
+        </form>
+        <ul class="f4-more">
+          <li><b>bands</b>leave a tape or a usb at the bar. three songs, no press kit.</li>
+          <li><b>lost something?</b>it's in the box behind the bar for a month.</li>
+          <li><b>wheelchair</b>one floor, no stairs, the toilets too. the yard has a ramp.</li>
+        </ul>
+        <div class="slot draw-show f4-draw" data-bg="scallop" data-img="DRAW/guitar.png" data-note="drawing: a punk girl with a flying-v guitar (like guitar chaos)"></div>
+      </div>
+      <div class="f4-door js-door" aria-label="the door with stickers">
+        <i class="f4-bulb" aria-hidden="true"></i>
+        <div class="f4-steel js-steel"></div>
+        <i class="f4-handle" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="ft">
+      <div class="slot draw-show ft-draw" data-bg="blob" data-img="DRAW/bye.png" data-note="drawing: a character going home at 04:00, sleepy, waving"></div>
+      <p class="ft-logo" aria-label="pink noise"><span class="ft-a">Pink</span><span class="ft-b cut">NOISE</span></p>
+      <nav class="ft-nav" aria-label="footer"><a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a></nav>
+      <p class="ft-meta">a warehouse on the spree · friedrichshain, berlin · thu–sat 23:00—04:00 · 10€ at the door · by day: nobody's home</p>
+      <p class="ft-sign">ghostly.grl ♥</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-k">pink noise</p><p class="toast-t"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/find.js"></script>
+</body>
+</html>
+<!--
+           _               _    _                   _
+      __ _| |__   ___  ___| |_ | |_   _    __ _ _ _| |
+     / _` | '_ \ / _ \/ __| __|| | | | |  / _` | '_| |
+    | (_| | | | | (_) \__ \ |_ | | |_| |_| (_| | | | |
+     \__, |_| |_|\___/|___/\__||_|\__, (_)\__, |_| |_|
+     |___/                        |___/   |___/      ♥
+
+     warschauer str ──── bridge ──── underpass ──── back street ──── [*] door
+          0'              4'            7'              9'            11'
+-->

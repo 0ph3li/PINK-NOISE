@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PINK NOISE — rules
+  few, short, the same for everybody.
+
+  01 · the wall ........... a black wall sprayed pink, like the VENOM / HYPER / GHOST tags.
+                            the rules are stickers on it: grab them, move them around
+  02 · nine rules ......... each one a badge cut like the VANE Y LAS DINOS logo.
+                            click it, it flips and tells you why
+  03 · the door test ...... konrad asks five things. answer right, you get the stamp
+  04 · if something's wrong  the pink shirts, the quiet room, what to do
+
+  concept, design & code by ghostly.grl ♥
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rules — PINK NOISE</title>
+<meta name="description" content="the rules at pink noise, berlin: 18+, no photos on the floor, ask first, no list, earplugs and water free, no hate, pink shirts if you need someone, 04:00 go home.">
+<meta name="theme-color" content="#ff2e95">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Londrina+Solid:wght@400;900&family=UnifrakturMaguntia&family=Old+Standard+TT:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/rules.css">
+</head>
+<body class="rules">
+
+  <div class="cur" aria-hidden="true"><i class="cur-d spark"></i><span class="cur-t">go</span></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="top">
+    <a href="index.html" class="logo" data-cursor="home"><i class="spark"></i>PINK NOISE</a>
+    <nav class="nav" aria-label="main">
+      <a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a>
+    </nav>
+    <p class="top-st js-status"><b></b><span>ber --:--</span></p>
+    <button class="burger" type="button" aria-expanded="false">menu</button>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 · THE WALL (venom / hyper / ghost tags) ═══════════ -->
+    <section class="r1" aria-label="the wall">
+      <div class="r1-tags" aria-hidden="true">
+        <span style="--x:2%;--y:12%;--r:-8deg;--s:1.4">NOISE</span>
+        <span style="--x:58%;--y:8%;--r:6deg;--s:1" class="g">nobody's home</span>
+        <span style="--x:70%;--y:62%;--r:-4deg;--s:1.6">SPREE</span>
+        <span style="--x:6%;--y:70%;--r:5deg;--s:1.1" class="g">after dark</span>
+        <span style="--x:40%;--y:80%;--r:-10deg;--s:.9">23—04</span>
+        <span style="--x:80%;--y:28%;--r:12deg;--s:.8" class="o">PN</span>
+      </div>
+      <h1 class="r1-t cut">RULES</h1>
+      <p class="r1-s">few, short, the same for everybody. <b>grab the stickers.</b></p>
+      <div class="r1-stk js-stickers">
+        <button type="button" class="stk" style="--x:9%;--y:30%;--r:-12deg">18+</button>
+        <button type="button" class="stk stk--c" style="--x:22%;--y:56%;--r:7deg">no photos on the floor</button>
+        <button type="button" class="stk" style="--x:68%;--y:20%;--r:9deg">ask first</button>
+        <button type="button" class="stk stk--k" style="--x:74%;--y:46%;--r:-6deg">no list</button>
+        <button type="button" class="stk stk--c" style="--x:52%;--y:66%;--r:-14deg">earplugs free</button>
+        <button type="button" class="stk stk--k" style="--x:12%;--y:82%;--r:4deg">no hate</button>
+        <button type="button" class="stk" style="--x:80%;--y:76%;--r:15deg">04:00 go home</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 · NINE RULES (vane y las dinos badges) ═══════════ -->
+    <section class="r2" aria-label="nine rules">
+      <div class="slot draw-show r2-draw" data-bg="spark" style="--bg-in:-10%" data-img="DRAW/skull.png" data-note="drawing: a pink skull with a star eye (like one ok rock)"></div>
+      <h2 class="r2-t"><span>the</span> nine</h2>
+      <p class="r2-s">click a badge, it tells you why.</p>
+      <ol class="r2-grid js-badges"></ol>
+    </section>
+
+    <!-- ═══════════ 03 · THE DOOR TEST ═══════════ -->
+    <section class="r3 p-ink" aria-label="the door test">
+      <div class="r3-l">
+        <p class="r3-k">the door test</p>
+        <h2 class="r3-t cut">CAN YOU <span class="nw">COME IN?</span></h2>
+        <p class="r3-s">Konrad asks everybody the same five things. Answer like you would at the door.</p>
+        <div class="slot draw-show r3-draw" data-bg="burst" data-img="DRAW/konrad.png" data-note="konrad"></div>
+      </div>
+      <div class="r3-r">
+        <div class="r3-q js-q" aria-live="polite">
+          <p class="r3-n"><b class="js-qn">1</b> / 5</p>
+          <p class="r3-qt js-qt">Are you 18 or older?</p>
+          <div class="r3-a"><button type="button" class="btn btn--pink mgn js-ans" data-a="1">yes</button><button type="button" class="btn btn--line mgn js-ans" data-a="0">no</button></div>
+          <p class="r3-say js-say"></p>
+        </div>
+        <div class="r3-res js-res" hidden>
+          <div class="r3-stamp js-stamp"><span class="js-stampt">PINK<br>NOISE</span><small class="js-stampd">03.12</small></div>
+          <p class="r3-rt js-rt"></p>
+          <button type="button" class="btn btn--line mgn js-again">again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 · IF SOMETHING'S WRONG ═══════════ -->
+    <section class="r4" aria-label="if something's wrong">
+      <h2 class="r4-t">if something's wrong</h2>
+      <ol class="r4-list">
+        <li><b>01</b><p><strong>Find a pink shirt.</strong> The awareness team wears pink shirts, all night, on the floor and at the bar. Tell them anything, they won't ask why.</p></li>
+        <li><b>02</b><p><strong>Go to the quiet room.</strong> Next to the decks, no music, sofas, water. Somebody is always there.</p></li>
+        <li><b>03</b><p><strong>Say "pink noise" at the bar.</strong> It means "I need help, quietly". They'll walk you to the quiet room or call you a taxi.</p></li>
+        <li><b>04</b><p><strong>We believe you.</strong> Whoever made you feel bad leaves. Not you.</p></li>
+      </ol>
+      <div class="slot draw-show r4-draw" data-bg="burst" style="--bg-c:var(--ink)" data-img="DRAW/shirt.png" data-note="drawing: a pink awareness shirt, someone wearing it, arms open"></div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="ft">
+      <div class="slot draw-show ft-draw" data-bg="blob" data-img="DRAW/bye.png" data-note="drawing: a character going home at 04:00, sleepy, waving"></div>
+      <p class="ft-logo" aria-label="pink noise"><span class="ft-a">Pink</span><span class="ft-b cut">NOISE</span></p>
+      <nav class="ft-nav" aria-label="footer"><a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a></nav>
+      <p class="ft-meta">a warehouse on the spree · friedrichshain, berlin · thu–sat 23:00—04:00 · 10€ at the door · by day: nobody's home</p>
+      <p class="ft-sign">ghostly.grl ♥</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-k">pink noise</p><p class="toast-t"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/rules.js"></script>
+</body>
+</html>
+<!--
+           _               _    _                   _
+      __ _| |__   ___  ___| |_ | |_   _    __ _ _ _| |
+     / _` | '_ \ / _ \/ __| __|| | | | |  / _` | '_| |
+    | (_| | | | | (_) \__ \ |_ | | |_| |_| (_| | | | |
+     \__, |_| |_|\___/|___/\__||_|\__, (_)\__, |_| |_|
+     |___/                        |___/   |___/      ♥
+
+      1. 18+            4. no list        7. no hate
+      2. no photos      5. earplugs free  8. pink shirts
+      3. ask first      6. water free     9. 04:00 go home
+-->

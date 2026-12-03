@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PINK NOISE — the hall
+  the building. an old cold store on the spree, empty for thirty years.
+
+  01 · 13:00 → 23:00 ...... the warehouse full screen. scroll and the day goes by:
+                            the clock runs, the grey photo turns into the pink one
+  02 · four doors ......... a walk in, sideways: the door, the corridor, the floor, the yard.
+                            photos of buildings with pink light (her refs)
+  03 · the plan ........... the floor plan drawn in thick marker, like the CENTRE CULTUREL logo.
+                            touch a room, it tells you what's there
+  04 · then & now ......... 1931 → today, the numbers roll
+
+  concept, design & code by ghostly.grl ♥
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the hall — PINK NOISE</title>
+<meta name="description" content="the hall: an old cold store on the spree in berlin, empty by day, shocking pink from 23:00 to 04:00. the door, the corridor, the floor, the yard on the river.">
+<meta name="theme-color" content="#ff2e95">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Londrina+Solid:wght@400;900&family=Old+Standard+TT:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hall.css">
+</head>
+<body class="hall">
+
+  <div class="cur" aria-hidden="true"><i class="cur-d spark"></i><span class="cur-t">go</span></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="top">
+    <a href="index.html" class="logo" data-cursor="home"><i class="spark"></i>PINK NOISE</a>
+    <nav class="nav" aria-label="main">
+      <a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a>
+    </nav>
+    <p class="top-st js-status"><b></b><span>ber --:--</span></p>
+    <button class="burger" type="button" aria-expanded="false">menu</button>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 · 13:00 → 23:00 ═══════════ -->
+    <section class="h1" aria-label="the hall, from day to night">
+      <div class="h1-pin">
+        <div class="slot h1-ph h1-day" data-img="HALL/day.jpg" aria-hidden="true"></div>
+        <div class="slot h1-ph h1-night" data-img="HALL/night.jpg" aria-hidden="true"></div>
+        <div class="h1-txt">
+          <p class="h1-k">the hall · am spree · friedrichshain</p>
+          <h1 class="h1-t"><span class="h1-clock js-clock">13:00</span></h1>
+          <p class="h1-say"><span class="h1-say-d">nobody's home.</span><span class="h1-say-n">you can see it from the bridge.</span></p>
+        </div>
+        <p class="h1-scroll"><i class="spark"></i> scroll, the day goes by</p>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 · FOUR DOORS (a walk in, sideways) ═══════════ -->
+    <section class="h2" aria-label="four doors">
+      <div class="h2-pin">
+        <p class="h2-k"><b class="js-door">01</b> / 04 · a walk in</p>
+        <div class="h2-track js-track">
+          <article class="h2-c">
+            <div class="slot duo frame h2-ph" data-img="HALL/door.jpg" data-note="the door: steel, a pink bulb above it, nothing written"></div>
+            <h2 class="h2-t">the door</h2>
+            <p>Steel, no sign, one pink bulb above it. If the bulb is on, we're open. Konrad is on the other side, he'll ask your age and nothing else.</p>
+          </article>
+          <article class="h2-c">
+            <div class="slot duo frame h2-ph" data-img="HALL/corridor.jpg" data-note="the corridor: long, concrete, pink light at the end"></div>
+            <h2 class="h2-t">the corridor</h2>
+            <p>Forty metres of concrete, the old loading tunnel. You hear the noise before you see anything. Coats on the left, 2€.</p>
+          </article>
+          <article class="h2-c">
+            <div class="slot duo frame h2-ph" data-img="HALL/floor.jpg" data-note="the floor: the big hall, crowd, pink light from the windows"></div>
+            <h2 class="h2-t">the floor</h2>
+            <p>The cold store. Nine metres up, forty across, windows on three sides. No stage, the bands play at your height. The bar is at the back.</p>
+          </article>
+          <article class="h2-c">
+            <div class="slot duo frame h2-ph" data-img="HALL/yard.jpg" data-note="the yard: outside, the river, people smoking, pink windows behind"></div>
+            <h2 class="h2-t">the yard</h2>
+            <p>Out the back door, the river. The only place you can smoke, the only place you can hear yourself. The windows behind you are pink.</p>
+          </article>
+        </div>
+        <div class="h2-bar" aria-hidden="true"><i class="js-bar"></i></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 03 · THE PLAN (centre culturel marker) ═══════════ -->
+    <section class="h3" aria-label="the plan">
+      <div class="h3-head">
+        <h2 class="h3-t">the plan</h2>
+        <p class="h3-s">Touch a room. It's all on one floor, no stairs, wheelchairs go everywhere (the toilets too).</p>
+      </div>
+      <div class="h3-wrap">
+        <div class="h3-plan js-plan">
+          <p class="h3-river">~ ~ the spree ~ ~ the spree ~ ~ the spree ~ ~</p>
+          <button type="button" class="h3-r h3-floor" data-r="floor"><span>floor</span></button>
+          <button type="button" class="h3-r h3-bar" data-r="bar"><span>bar</span></button>
+          <button type="button" class="h3-r h3-decks" data-r="decks"><span>decks / band</span></button>
+          <button type="button" class="h3-r h3-wc" data-r="wc"><span>wc</span></button>
+          <button type="button" class="h3-r h3-coats" data-r="coats"><span>coats</span></button>
+          <button type="button" class="h3-r h3-corr" data-r="corridor"><span>corridor</span></button>
+          <button type="button" class="h3-r h3-door" data-r="door"><span>door</span></button>
+          <button type="button" class="h3-r h3-yard" data-r="yard"><span>yard</span></button>
+          <button type="button" class="h3-r h3-quiet" data-r="quiet"><span>quiet room</span></button>
+          <i class="h3-you" aria-hidden="true"><b>you</b></i>
+        </div>
+        <div class="h3-info" aria-live="polite">
+          <p class="h3-info-k js-rk">the door</p>
+          <p class="h3-info-t js-rt">Steel, a pink bulb. Konrad. 10€, cash or card.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 · THEN & NOW ═══════════ -->
+    <section class="h4 p-pink" aria-label="then and now">
+      <div class="slot draw-show h4-draw" data-bg="scallop" style="--bg-c:var(--ink)" data-img="DRAW/fish.png" data-note="drawing: a fish with headphones, the old tenant of the cold store"></div>
+      <ol class="h4-list">
+        <li><b class="js-roll" data-n="1931">1931</b><span>built as a cold store. barges bring fish and ice up the river.</span></li>
+        <li><b class="js-roll" data-n="1961">1961</b><span>the wall goes up a few streets away. the barges stop.</span></li>
+        <li><b class="js-roll" data-n="1994">1994</b><span>the last tenant leaves. the windows break one by one. nobody's home.</span></li>
+        <li><b class="js-roll" data-n="2026">2026</b><span>three nights a week, the windows go pink. by day it still looks empty, and that's fine.</span></li>
+      </ol>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="ft">
+      <div class="slot draw-show ft-draw" data-bg="blob" data-img="DRAW/bye.png" data-note="drawing: a character going home at 04:00, sleepy, waving"></div>
+      <p class="ft-logo" aria-label="pink noise"><span class="ft-a">Pink</span><span class="ft-b cut">NOISE</span></p>
+      <nav class="ft-nav" aria-label="footer"><a href="nights.html">nights</a><a href="noise.html">the noise</a><a href="hall.html">the hall</a><a href="rules.html">rules</a><a href="find.html">find us</a></nav>
+      <p class="ft-meta">a warehouse on the spree · friedrichshain, berlin · thu–sat 23:00—04:00 · 10€ at the door · by day: nobody's home</p>
+      <p class="ft-sign">ghostly.grl ♥</p>
+    </footer>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"><p class="toast-k">pink noise</p><p class="toast-t"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/hall.js"></script>
+</body>
+</html>
+<!--
+           _               _    _                   _
+      __ _| |__   ___  ___| |_ | |_   _    __ _ _ _| |
+     / _` | '_ \ / _ \/ __| __|| | | | |  / _` | '_| |
+    | (_| | | | | (_) \__ \ |_ | | |_| |_| (_| | | | |
+     \__, |_| |_|\___/|___/\__||_|\__, (_)\__, |_| |_|
+     |___/                        |___/   |___/      ♥
+
+     ._____________________________________.
+     |  BAR  |                    | DECKS |
+     |_______|      F L O O R     |_______|
+     | WC |                         | QUIET|
+     |____|___ corridor ___ DOOR ___|______|
+       ~ ~ ~ ~ ~ ~ the spree ~ ~ ~ ~ ~ ~ ~
+-->

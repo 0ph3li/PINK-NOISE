@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════════════════════
+   PINK NOISE — rules: few, short, the same for everybody
+   concept, design & code by ghostly.grl ♥
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════ 01 · the wall ═══════════ */
+.r1 { position: relative; height: 100svh; min-height: 640px; background: var(--ink); color: var(--pink); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: center; gap: 2vh; touch-action: pan-y; }
+/* the background tags: big, pink, a bit faded, like spray on concrete */
+.r1-tags { position: absolute; inset: 0; pointer-events: none; }
+.r1-tags span { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); scale: var(--s); transform-origin: 0 0; font: 900 clamp(60px, 9vw, 160px)/.8 var(--f-cut); color: rgba(255, 46, 149, .22); white-space: nowrap; pointer-events: none; }
+.r1-tags span.g { font-family: var(--f-goth); font-weight: 400; text-transform: none; }
+.r1-tags span.o { -webkit-text-stroke: 3px rgba(255, 46, 149, .35); color: transparent; }
+.r1-t { position: relative; z-index: 2; font-size: clamp(110px, 24vw, 420px); line-height: .78; color: var(--pink); text-shadow: .03em .03em 0 #000; pointer-events: none; }
+.r1-s { position: relative; z-index: 2; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cream); pointer-events: none; }
+.r1-s b { color: var(--pink); }
+.r1-stk { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+/* stickers: SNOTLOBSTER style, thick outline + cut-out white edge */
+.stk { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); pointer-events: auto; cursor: grab; touch-action: none; user-select: none;
+  padding: .32em .55em .22em; background: var(--pink); color: var(--ink); border: 3px solid var(--ink); border-radius: .5em; box-shadow: 0 0 0 5px var(--cream), 6px 8px 0 5px rgba(0, 0, 0, .5);
+  font: 900 clamp(18px, 2.2vw, 36px)/1 var(--f-cut); text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; will-change: transform; }
+.stk--c { background: var(--cream); }
+.stk--k { background: var(--ink); color: var(--pink); border-color: var(--pink); }
+.stk.drag { cursor: grabbing; z-index: 5; box-shadow: 0 0 0 5px var(--cream), 14px 20px 0 5px rgba(0, 0, 0, .45); }
+
+/* ═══════════ 02 · nine badges (vane y las dinos) ═══════════ */
+.r2 { padding: 14vh var(--pad) 12vh; background: var(--ink) url(../img/fx/stars.jpg) center / 800px; color: var(--pink); }
+.r2-t { font: 900 clamp(70px, 12vw, 210px)/.8 var(--f-cut); text-transform: uppercase; text-align: center; }
+.r2-t span { display: block; font-size: .36em; }
+.r2-s { margin-top: 2vh; text-align: center; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
+.r2-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw 2.4vw; max-width: 1080px; margin: 8vh auto 0; perspective: 1200px; }
+.bdg { position: relative; aspect-ratio: 1.25; cursor: pointer; }
+.bdg button { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--e-back); }
+.bdg.flip button { transform: rotateY(180deg); }
+.bdg-f, .bdg-b { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; padding: 14% 16% 12%; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center;
+  /* the dinos badge: spikes all round, a bit uneven, like it was cut with scissors */
+  clip-path: polygon(4% 8%, 18% 12%, 26% 0, 36% 10%, 50% 2%, 62% 11%, 76% 0, 82% 13%, 97% 6%, 92% 26%, 100% 38%, 93% 52%, 100% 68%, 90% 76%, 95% 95%, 78% 88%, 66% 100%, 54% 90%, 40% 99%, 30% 88%, 14% 96%, 10% 80%, 0 72%, 7% 56%, 0 42%, 8% 28%); }
+.bdg-f { background: var(--pink); color: var(--ink); }
+.bdg:nth-child(3n + 2) .bdg-f { background: var(--cream); }
+.bdg-f b { display: block; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; }
+.bdg-f span { display: block; margin-top: 6px; font: 900 clamp(26px, 3.4vw, 58px)/.86 var(--f-cut); text-transform: uppercase; }
+.bdg-b { background: var(--pink); color: var(--cream); transform: rotateY(180deg); isolation: isolate; font: 700 clamp(13px, 1.15vw, 18px)/1.35 var(--f-serif); }
+.bdg-b::before { content: ''; position: absolute; inset: 6px; z-index: -1; background: var(--ink); clip-path: inherit; }
+.bdg button:hover .bdg-f span { scale: 1.06; }
+.bdg-f span { transition: scale .3s var(--e-back); }
+
+/* ═══════════ 03 · the door test ═══════════ */
+.r3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; min-height: 100svh; padding: 12vh var(--pad); overflow: hidden; }
+.r3-k { font: 700 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.r3-t { margin-top: 2vh; font-size: clamp(54px, 7vw, 124px); line-height: .86; color: var(--cream); }
+.r3-s { margin-top: 2vh; max-width: 26em; font: 700 clamp(15px, 1.3vw, 21px)/1.35 var(--f-serif); }
+.r3-draw { height: 44vh; margin-top: 4vh; width: 60%; color: var(--pink); }
+.r3-q, .r3-res { border: 3px solid var(--pink); padding: clamp(20px, 3vw, 44px); background: #0a090a; }
+.r3-n { font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pink); }
+.r3-n b { font: 900 30px/1 var(--f-wide); font-variation-settings: 'wdth' 62; }
+.r3-qt { margin-top: 2.4vh; min-height: 2.2em; font: 900 clamp(28px, 3.2vw, 54px)/1.02 var(--f-wide); font-variation-settings: 'wdth' 80; letter-spacing: -.02em; color: var(--cream); }
+.r3-a { display: flex; gap: 10px; margin-top: 3vh; }
+.r3-a .btn { min-width: 110px; justify-content: center; font-size: 16px; }
+.r3-say { margin-top: 2.4vh; min-height: 2.8em; font: 700 clamp(14px, 1.2vw, 19px)/1.35 var(--f-serif); color: var(--pink-hi); }
+.r3-res { display: grid; justify-items: center; text-align: center; gap: 3vh; }
+.r3-res[hidden] { display: none; }
+.r3-stamp { display: grid; place-items: center; align-content: center; width: clamp(180px, 18vw, 280px); aspect-ratio: 1; border-radius: 50%; border: 6px double var(--pink); color: var(--pink); transform: rotate(-14deg); }
+.r3-stamp span { font: 900 clamp(40px, 4.4vw, 72px)/.84 var(--f-cut); }
+.r3-stamp small { margin-top: 8px; font: 700 13px/1 var(--f-mono); letter-spacing: .14em; }
+.r3-stamp.no { border-color: var(--cream); color: var(--cream); }
+.r3-rt { max-width: 26em; font: 700 clamp(15px, 1.3vw, 21px)/1.35 var(--f-serif); }
+
+/* ═══════════ 04 · if something's wrong ═══════════ */
+.r4 { padding: 14vh var(--pad); background: var(--pink); color: var(--ink); }
+.r4-t { font: 900 clamp(48px, 8vw, 140px)/.86 var(--f-wide); font-variation-settings: 'wdth' 80; letter-spacing: -.03em; }
+.r4-list { margin-top: 8vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4vw; }
+.r4-list li { display: grid; grid-template-columns: auto 1fr; gap: 2vw; padding: 3vh 0; border-top: 3px solid var(--ink); }
+.r4-list b { font: 900 clamp(40px, 5vw, 86px)/.8 var(--f-wide); font-variation-settings: 'wdth' 62; }
+.r4-list p { font: 400 clamp(15px, 1.3vw, 21px)/1.4 var(--f-serif); }
+.r4-list strong { display: block; margin-bottom: 4px; font: 900 clamp(16px, 1.4vw, 23px)/1.15 var(--f-wide); font-variation-settings: 'wdth' 112; text-transform: uppercase; }
+
+/* ═══════════ mobile ═══════════ */
+@media (max-width: 900px) {
+  .stk { font-size: 16px; }
+  .r1-s { padding: 0 var(--pad); text-align: center; line-height: 1.5; }
+  .stk:nth-child(2) { --x: 14% !important; --y: 63% !important; }
+  .stk:nth-child(5) { --x: 46% !important; --y: 72% !important; }
+  .stk:nth-child(6) { --x: 6% !important; --y: 78% !important; }
+  .stk:nth-child(7) { --x: 42% !important; --y: 88% !important; }
+  .r2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6vw 4vw; }
+  .bdg-f span { font-size: 7vw; }
+  .bdg-b { font-size: 11px; padding: 12% 12% 14%; }
+  .r3 { grid-template-columns: 1fr; }
+  .r3-draw { width: 70%; height: 34vh; }
+  .r4-list { grid-template-columns: 1fr; }
+}
+
+/* drawings: the skull next to "the nine", the pink shirt under the list */
+.r2 { position: relative; }
+.r2-draw { position: absolute; left: 12vw; top: 10vh; width: clamp(90px, 12vw, 210px); height: clamp(90px, 12vw, 210px); color: var(--pink); rotate: -10deg; }
+.r4-draw { width: clamp(140px, 16vw, 250px); height: clamp(140px, 16vw, 250px); margin: 4vh 4vw 0 auto; color: var(--ink); rotate: 6deg; }
+@media (max-width: 900px) { .r2-draw { left: 4vw; top: 6vh; width: 70px; height: 70px; } }

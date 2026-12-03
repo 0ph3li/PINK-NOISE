@@ -1,0 +1,90 @@
+/* ═══════════════════════════════════════════════════════════════
+   PINK NOISE — the hall: the building, from day to night
+   concept, design & code by ghostly.grl ♥
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════ 01 · 13:00 → 23:00 ═══════════ */
+.h1 { position: relative; height: 260svh; background: var(--ink); }
+.h1-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.h1-ph { position: absolute; inset: 0; background: var(--day); }
+.h1-ph > img { object-position: 50% 50%; }
+.h1-night { opacity: 0; will-change: opacity; }
+.h1-txt { position: absolute; left: var(--pad); bottom: 8vh; z-index: 2; }
+.h1-k { display: inline-block; padding: 7px 10px 6px; background: var(--ink); color: var(--cream); font: 700 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.h1-t { margin-top: 1.4vh; }
+.h1-clock { display: inline-block; padding: 0 .06em; background: var(--ink); color: var(--day); font: 900 clamp(90px, 20vw, 340px)/.86 var(--f-wide); font-variation-settings: 'wdth' 62; letter-spacing: -.01em; font-variant-numeric: tabular-nums; transition: color .2s; }
+.h1.is-night .h1-clock { color: var(--pink); }
+.h1-say { position: relative; margin-top: 1.4vh; height: 1.2em; font: 900 clamp(18px, 2.2vw, 36px)/1.1 var(--f-wide); font-variation-settings: 'wdth' 112; text-transform: uppercase; }
+.h1-say span { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 4px 8px 2px; transition: opacity .3s, transform .4s var(--e-back); }
+.h1-say-d { background: var(--cream); color: var(--ink); }
+.h1-say-n { background: var(--pink); color: var(--ink); opacity: 0; transform: translateY(20px); }
+.h1.is-night .h1-say-d { opacity: 0; transform: translateY(-20px); }
+.h1.is-night .h1-say-n { opacity: 1; transform: none; }
+.h1-scroll { position: absolute; right: var(--pad); bottom: 8vh; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 10px 6px; background: var(--ink); color: var(--cream); font: 700 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.h1-scroll i { width: 12px; height: 12px; color: var(--pink); }
+
+/* ═══════════ 02 · four doors ═══════════ */
+.h2 { position: relative; height: 400svh; background: var(--ink) url(../img/fx/stars.jpg) center / 800px; color: var(--pink); }
+.h2-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--top); }
+.h2-k { position: absolute; left: var(--pad); top: calc(var(--top) + 3vh); font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.h2-k b { font: 900 28px/1 var(--f-wide); font-variation-settings: 'wdth' 62; }
+.h2-track { display: flex; gap: 5vw; padding: 0 var(--pad); width: max-content; will-change: transform; }
+.h2-c { width: min(62vw, 900px); display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto 1fr; gap: 1.4vw 2.2vw; align-items: end; }
+.h2-ph { grid-row: 1 / 3; aspect-ratio: 4 / 5; }
+.h2-t { font: 900 clamp(40px, 5.4vw, 96px)/.86 var(--f-wide); font-variation-settings: 'wdth' 125; letter-spacing: -.03em; text-transform: uppercase; align-self: end; }
+.h2-c p { align-self: start; color: var(--cream); font: 700 clamp(14px, 1.2vw, 19px)/1.4 var(--f-serif); }
+.h2-bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 5vh; height: 3px; background: rgba(255, 46, 149, .25); }
+.h2-bar i { display: block; height: 100%; background: var(--pink); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* ═══════════ 03 · the plan (centre culturel marker) ═══════════ */
+.h3 { position: relative; padding: 14vh var(--pad) 12vh; background: #fff; color: var(--ink); }
+.h3-head { display: grid; grid-template-columns: auto minmax(0, 420px); justify-content: space-between; align-items: end; gap: 4vw; }
+.h3-t { font: 900 clamp(64px, 10vw, 180px)/.82 var(--f-cut); letter-spacing: -.01em; transform: rotate(-2deg); }
+.h3-s { font: 700 clamp(14px, 1.2vw, 19px)/1.4 var(--f-serif); }
+.h3-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 3vw; align-items: start; margin-top: 6vh; }
+.h3-plan { position: relative; aspect-ratio: 16 / 9; }
+.h3-river { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; white-space: nowrap; font: 900 clamp(13px, 1.4vw, 22px)/1 var(--f-cut); letter-spacing: .1em; color: var(--pink); }
+/* rooms: thick marker boxes, a bit wonky */
+.h3-r { position: absolute; display: grid; place-items: center; border: clamp(4px, .55vw, 8px) solid var(--ink); border-radius: 6px 10px 5px 12px / 10px 6px 12px 5px; background: #fff;
+  font: 900 clamp(13px, 1.6vw, 28px)/1 var(--f-cut); text-transform: lowercase; transition: background .2s, color .2s; }
+.h3-r:hover, .h3-r.on { background: var(--pink); rotate: var(--r, -1deg); z-index: 2; }
+.h3-floor { left: 34%; top: 4%; width: 42%; height: 64%; --r: .6deg; font-size: clamp(22px, 3.4vw, 60px); }
+.h3-bar { left: 2%; top: 4%; width: 30%; height: 22%; --r: -1.5deg; }
+.h3-wc { left: 2%; top: 29%; width: 12%; height: 39%; --r: 1.5deg; }
+.h3-coats { left: 16%; top: 29%; width: 16%; height: 39%; --r: -1deg; }
+.h3-decks { left: 78%; top: 4%; width: 20%; height: 28%; --r: 2deg; }
+.h3-quiet { left: 78%; top: 35%; width: 20%; height: 33%; --r: -2deg; }
+.h3-door { left: 2%; top: 71%; width: 14%; height: 15%; --r: -3deg; }
+.h3-corr { left: 18%; top: 71%; width: 30%; height: 15%; --r: 1deg; }
+.h3-yard { left: 50%; top: 71%; width: 48%; height: 15%; --r: -1deg; border-style: dashed; }
+.h3-you { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.h3-you b { position: absolute; left: -24px; top: -40px; display: grid; place-items: center; width: 48px; height: 32px; background: var(--ink); color: var(--pink); font: 700 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; border-radius: 4px; }
+.h3-you b::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
+.h3-info { border: clamp(4px, .55vw, 8px) solid var(--ink); border-radius: 10px 6px 12px 5px / 6px 12px 5px 10px; padding: 18px 18px 20px; background: var(--pink); }
+.h3-info-k { font: 900 clamp(26px, 2.6vw, 44px)/.9 var(--f-cut); }
+.h3-info-t { margin-top: 10px; font: 700 clamp(14px, 1.15vw, 18px)/1.4 var(--f-serif); }
+
+/* ═══════════ 04 · then & now ═══════════ */
+.h4 { padding: 14vh var(--pad); }
+.h4-list { display: grid; gap: 0; }
+.h4-list li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 4vw; padding: 2.4vh 0; border-top: 3px solid var(--ink); }
+.h4-list li:last-child { border-bottom: 3px solid var(--ink); }
+.h4-list b { font: 900 clamp(70px, 12vw, 210px)/.82 var(--f-wide); font-variation-settings: 'wdth' 62; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.h4-list span { font: 700 clamp(15px, 1.5vw, 24px)/1.35 var(--f-serif); }
+
+/* ═══════════ mobile ═══════════ */
+@media (max-width: 900px) {
+  .h1 { height: 220svh; }
+  .h2-c { width: 82vw; grid-template-columns: 1fr; grid-template-rows: auto; }
+  .h2-ph { grid-row: auto; aspect-ratio: 4 / 3; }
+  .h3-head, .h3-wrap { grid-template-columns: 1fr; }
+  .h3-plan { aspect-ratio: 4 / 5; }
+  .h3-r span { font-size: 12px; }
+  .h3-floor span { font-size: 22px; }
+  .h4-list li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* drawing: the fish, the cold store's old tenant */
+.h4 { position: relative; }
+.h4-draw { position: absolute; right: 30%; top: 1vh; width: clamp(100px, 9vw, 140px); height: clamp(100px, 9vw, 140px); color: var(--ink); rotate: 8deg; z-index: 2; }
+@media (max-width: 900px) { .h4-draw { width: 70px; height: 70px; top: 3vh; } }
