@@ -1,7 +1,6 @@
 # PINK NOISE · photo printer
 # takes the originals in _raw/ and makes the web files in img/.
-# v3 (her note: "sembrano sgranate"): no grain at all. the originals are small and soft,
-# so they get cleaned (a soft denoise), enlarged for retina screens and sharpened a little.
+# cleaned (a soft denoise), enlarged for retina screens and sharpened a little.
 # duotone only where the ref really is one colour (green neon blanco, grey day, grey crowd).
 # run: python3 tools/print.py     (needs Pillow)
 #                                      ghostly.grl ♥
